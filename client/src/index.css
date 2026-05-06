@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* HSL Values for easy manipulation */
+  
+  /* Backgrounds: Warm Cream / Soft Pastel Green */
+  --background: 40 20% 98%;      /* #FAFAF9 - Warm Cream */
+  --background-soft: 150 20% 96%; /* #F0F7F4 - Soft Pastel Green */
+  
+  /* Foreground: Dark Charcoal */
+  --foreground: 220 15% 15%;     /* #202327 - Soft Black */
+  
+  /* Primary: Deep Forest Green */
+  --primary: 155 40% 35%;        /* #357D58 */
+  --primary-foreground: 0 0% 100%;
+  
+  /* Accents */
+  --secondary: 150 30% 90%;      /* Soft Sage tint */
+  --secondary-foreground: 155 40% 25%;
+  
+  --accent: 25 60% 60%;          /* #D9966C - Earthy Terracotta */
+  --accent-foreground: 0 0% 100%;
+  
+  --card: 0 0% 100%;
+  --card-foreground: 220 15% 15%;
+  
+  --muted: 40 10% 94%;
+  --muted-foreground: 220 10% 45%;
+  
+  --border: 40 10% 90%;
+  --input: 40 10% 90%;
+  --ring: 155 40% 35%;
+  
+  --radius: 1.5rem; /* 24px - Rounded, friendly feel */
+
+  --font-display: 'Outfit', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary/20;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply font-bold tracking-tight text-foreground;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  /* Hide scrollbar for horizontal scrolling areas */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .glass-panel {
+    @apply bg-white/70 backdrop-blur-md border border-white/40 shadow-xl;
+  }
+}

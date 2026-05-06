@@ -1,0 +1,128 @@
+You are building a full-stack, UI-first food recommendation app called SmartPlate.
+SmartPlate helps users decide what to eat or cook right now based on taste preferences, diet intent, time available, hunger level, weather, and available ingredients.
+This is a food inspiration and decision app, not a food delivery app.
+TECH STACK (MANDATORY)
+Frontend
+React (Vite)
+Tailwind CSS
+Mobile-first responsive UI
+Backend
+Node.js + Express
+MongoDB (using Mongoose)
+APIs
+FlavorDB API → taste & flavor intelligence
+RecipeDB API → recipes + nutrition
+CORE DATA FLOW (DO NOT SIMPLIFY)
+User completes onboarding (taste, diet, time, hunger, ingredients)
+Ingredients + taste preferences are sent to backend
+Backend:
+Calls FlavorDB API to extract taste tags / flavor profile
+Uses this flavor profile to score compatibility
+Backend then queries RecipeDB API using:
+ingredient filters
+diet intent (high protein, balanced, etc.)
+time constraint
+Backend ranks recipes based on:
+taste match score (FlavorDB)
+nutrition suitability (RecipeDB)
+time & hunger fit
+Top 3 meals returned to frontend
+UI renders meals using dynamic food-based gradient themes
+DATABASE (MongoDB) — REQUIRED
+Use MongoDB to store:
+User preferences
+age
+taste preferences
+diet type
+allergies
+frequently used ingredients
+Saved meals
+recipe ID
+flavor profile
+gradient theme
+Cached API responses
+FlavorDB results
+RecipeDB results
+Use Mongoose schemas and keep collections clearly separated.
+FLAVORDB API USAGE (MANDATORY)
+Use FlavorDB to:
+Fetch flavor compounds or taste tags for ingredients
+Classify ingredients into taste groups:
+spicy
+savory
+sweet
+herby
+balanced
+FlavorDB output must be used to:
+Generate a taste profile object per meal
+Explain “Why this meal?” in UI
+Example: “Chosen because cumin + onion align with your spicy and savory preference.”
+RECIPEDB API USAGE (MANDATORY)
+Use RecipeDB to:
+Fetch recipes using ingredient filters
+Retrieve:
+calories
+protein, carbs, fats
+cooking time
+servings
+instructions
+RecipeDB must not be used randomly — it should be filtered using FlavorDB insights.
+UI DESIGN — VERY IMPORTANT (DO NOT IGNORE)
+Global UI Vibe
+Gen-Z
+Soft
+Aesthetic
+Food-inspired
+Pinterest-worthy
+❌ No plain white background
+❌ No dashboard look
+❌ No aggressive colors
+FOOD-BASED GRADIENT SYSTEM (CORE UI REQUIREMENT)
+Implement a centralized gradient system where both cards and page background change based on meal type.
+Gradients must be very soft, low-saturation, and warm.
+Exact gradient themes:
+Healthy / Salad → mint green → pale pistachio → warm off-white
+Fresh / Fruit → peach → light orange → cream
+Spicy → rose pink → light coral → blush
+Comfort / Carb → butter yellow → warm beige → soft cream
+Balanced → cream → very light sage → off-white
+These gradients should be applied to:
+app background
+meal cards
+recipe detail page
+UI RULES
+Rounded corners everywhere (24–30px)
+Cards should feel floating
+Shadows should be extremely subtle
+Food images should be large and circular or oval
+Minimal text, generous spacing
+SCREENS TO BUILD
+Splash Screen (gradient background)
+Taste Preference Selection (emoji cards)
+Diet & Meal Context
+Review Summary
+Loading Screen
+Meal Results Screen (TOP PRIORITY)
+Recipe Detail Screen
+CODE STRUCTURE REQUIREMENTS
+Frontend:
+components/
+pages/
+theme/gradients.js
+Backend:
+routes/
+controllers/
+services/flavordb.js
+services/recipedb.js
+models/ (MongoDB schemas)
+FALLBACK (HACKATHON SAFE)
+If APIs fail:
+Use mock JSON with identical structure
+UI must continue working
+FINAL EXPECTATION
+The final product should clearly demonstrate:
+FlavorDB used for taste intelligence
+RecipeDB used for nutrition and recipes
+MongoDB used for persistence
+UI that feels hand-crafted, calm, and premium
+This should look like a real consumer app, not a prototype.
